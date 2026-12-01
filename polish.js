@@ -155,10 +155,15 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupWhatsAppCheckout, { once: true });
   else setupWhatsAppCheckout();
 
-  ['admin.js', 'catalog-control.js', 'site-image-admin.js', 'admin-catalog-fix.js'].forEach(src => {
+  // Load admin extensions in order: catalog-control depends on admin.js creating its panel.
+  const adminScripts = ['admin.js', 'catalog-control.js', 'site-image-admin.js'];
+  function loadAdminScript(index = 0) {
+    if (index >= adminScripts.length) return;
     const script = document.createElement('script');
-    script.src = src;
-    script.defer = true;
+    script.src = adminScripts[index];
+    script.onload = () => loadAdminScript(index + 1);
+    script.onerror = () => console.error(`SHIFT admin script failed to load: ${adminScripts[index]}`);
     document.head.appendChild(script);
-  });
+  }
+  loadAdminScript();
 })();
