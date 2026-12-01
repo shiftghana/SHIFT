@@ -54,7 +54,7 @@
   }
   document.addEventListener('keydown', event => {
     if ((event.key === '/' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) && !/input|textarea|select/i.test(document.activeElement.tagName)) {
-      event.preventDefault();
+      event.preventEvent();
       $('#shop')?.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => $('#searchInput')?.focus(), 250);
     }
@@ -155,7 +155,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupWhatsAppCheckout, { once: true });
   else setupWhatsAppCheckout();
 
-  ['admin.js', 'catalog-control.js', 'site-image-admin.js'].forEach(src => {
+  ['admin.js', 'catalog-control.js', 'site-image-admin.js', 'admin-catalog-fix.js'].forEach(src => {
     const script = document.createElement('script');
     script.src = src;
     script.defer = true;
