@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const wishlistKey = 'shift-gh-wishlist-v1';
@@ -62,7 +63,7 @@
   const dialog = $('#productDialog');
   if (dialog) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 
-  ['bag-enhancements.css', 'bag-layout.css', 'bag-buttons.css', 'delivery-form-layout.css'].forEach(href => {
+  ['bag-enhancements.css', 'bag-buttons.css'].forEach(href => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = href;
@@ -106,7 +107,7 @@
       else header.append(total);
     }
     if (note) {
-      note.textContent = 'Your order enquiry is ready. Copy it and send it to SHIFT.GH to confirm availability and delivery. No payment is processed on this demo.';
+      note.textContent = 'Your order enquiry is ready. Submit it here and SHIFT.GH will contact you to confirm availability and delivery.';
       note.classList.add('checkout-note');
       scrollArea.appendChild(note);
     }
@@ -115,65 +116,22 @@
       scrollArea.appendChild(continueButton);
     }
 
-    drawer.style.overflow = 'hidden';
-    scrollArea.style.flex = '1 1 0';
-    scrollArea.style.minHeight = '0';
-    scrollArea.style.height = '0';
-    scrollArea.style.overflowY = 'auto';
-    scrollArea.style.overflowX = 'hidden';
-    scrollArea.style.webkitOverflowScrolling = 'touch';
-    scrollArea.style.touchAction = 'pan-y';
-    scrollArea.style.overscrollBehavior = 'contain';
-
-    orderButton.textContent = 'ORDER NOW';
+    orderButton.textContent = 'SEND ORDER';
     orderButton.setAttribute('type', 'button');
-    orderButton.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-
-      const cartData = JSON.parse(localStorage.getItem('shift-gh-cart-v2') || '[]');
-      if (!cartData.length) {
-        notify('Your bag is empty. Add a piece first.');
-        return;
-      }
-      if (!form.reportValidity()) {
-        form.querySelector(':invalid')?.focus();
-        return;
-      }
-
-      const data = new FormData(form);
-      const itemLines = cartData.map((item, index) => {
-        const line = cartItems.querySelectorAll('.cart-line')[index];
-        const name = line?.querySelector('.line-copy b')?.textContent.trim() || item.name || 'SHIFT item';
-        const color = item.color || line?.querySelector('.line-meta')?.textContent.replace(/.*COLOR:/i, '').replace(/SIZE:.*/i, '').trim() || 'Not specified';
-        const size = item.size || 'Not specified';
-        const quantity = Number(item.qty) || 1;
-        return `${index + 1}. ${name}\n   Color: ${color}\n   Size: ${size}\n   Quantity: ${quantity}`;
-      });
-      const amount = $('#cartTotal')?.querySelector('strong')?.textContent.trim() || $('#cartTotal')?.textContent.trim() || 'See item prices';
-      const message = [
-        'SHIFT ORDER', '',
-        `Name: ${data.get('name').trim()}`,
-        `Customer phone: ${data.get('phone').trim()}`,
-        `Delivery address: ${data.get('address').trim()}`,
-        data.get('notes').trim() ? `Delivery notes: ${data.get('notes').trim()}` : '',
-        '', 'ORDER ITEMS', ...itemLines, '', `Order total: ${amount}`
-      ].filter(Boolean).join('\n');
-      window.open(`https://wa.me/233538623281?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupWhatsAppCheckout, { once: true });
   else setupWhatsAppCheckout();
 
-  // catalog-control.js is excluded because it replaces the main product grid.
-  const adminScripts = ['admin.js', 'site-image-admin.js', 'admin-catalog-fix.js'];
-  function loadAdminScript(index = 0) {
-    if (index >= adminScripts.length) return;
+  const firebaseOrders = document.createElement('script');
+  firebaseOrders.type = 'module';
+  firebaseOrders.src = 'firebase-orders.js';
+  firebaseOrders.onerror = () => console.error('SHIFT Firebase order client failed to load.');
+  document.head.appendChild(firebaseOrders);
+
+  ['admin.js', 'site-image-admin.js', 'admin-catalog-fix.js'].forEach(src => {
     const script = document.createElement('script');
-    script.src = adminScripts[index];
-    script.onload = () => loadAdminScript(index + 1);
-    script.onerror = () => console.error(`SHIFT admin script failed to load: ${adminScripts[index]}`);
+    script.src = src;
+    script.defer = true;
     document.head.appendChild(script);
-  }
-  loadAdminScript();
+  });
 })();
