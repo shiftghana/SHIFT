@@ -62,7 +62,7 @@
   const dialog = $('#productDialog');
   if (dialog) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 
-  ['bag-enhancements.css', 'bag-buttons.css'].forEach(href => {
+  ['bag-enhancements.css', 'bag-layout.css', 'bag-buttons.css', 'delivery-form-layout.css'].forEach(href => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = href;
@@ -115,6 +115,16 @@
       scrollArea.appendChild(continueButton);
     }
 
+    drawer.style.overflow = 'hidden';
+    scrollArea.style.flex = '1 1 0';
+    scrollArea.style.minHeight = '0';
+    scrollArea.style.height = '0';
+    scrollArea.style.overflowY = 'auto';
+    scrollArea.style.overflowX = 'hidden';
+    scrollArea.style.webkitOverflowScrolling = 'touch';
+    scrollArea.style.touchAction = 'pan-y';
+    scrollArea.style.overscrollBehavior = 'contain';
+
     orderButton.textContent = 'ORDER NOW';
     orderButton.setAttribute('type', 'button');
     orderButton.addEventListener('click', event => {
@@ -155,8 +165,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupWhatsAppCheckout, { once: true });
   else setupWhatsAppCheckout();
 
-  // Load admin extensions in order: catalog-control depends on admin.js creating its panel.
-  const adminScripts = ['admin.js', 'catalog-control.js', 'site-image-admin.js'];
+  // catalog-control.js is excluded because it replaces the main product grid.
+  const adminScripts = ['admin.js', 'site-image-admin.js', 'admin-catalog-fix.js'];
   function loadAdminScript(index = 0) {
     if (index >= adminScripts.length) return;
     const script = document.createElement('script');
