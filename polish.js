@@ -54,7 +54,7 @@
   }
   document.addEventListener('keydown', event => {
     if ((event.key === '/' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) && !/input|textarea|select/i.test(document.activeElement.tagName)) {
-      event.preventEvent();
+      event.preventDefault();
       $('#shop')?.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => $('#searchInput')?.focus(), 250);
     }
