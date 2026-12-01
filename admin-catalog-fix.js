@@ -1,3 +1,10 @@
+// Load the Firebase client module after the existing storefront/admin scripts.
+const firebaseClient = document.createElement('script');
+firebaseClient.type = 'module';
+firebaseClient.src = 'firebase-client.js';
+firebaseClient.onerror = () => console.error('SHIFT Firebase client failed to load.');
+document.head.appendChild(firebaseClient);
+
 (() => {
   'use strict';
 
