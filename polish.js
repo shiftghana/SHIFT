@@ -29,11 +29,18 @@
       if (!opener || !heart) return;
 
       const id = opener.dataset.open;
-      heart.dataset.wishlist = id;
       const active = wishlist.includes(id);
-      heart.textContent = active ? '♥' : '♡';
-      heart.setAttribute('aria-pressed', String(active));
-      heart.setAttribute('aria-label', active ? 'Remove from wishlist' : 'Add to wishlist');
+      const label = active ? 'Remove from wishlist' : 'Add to wishlist';
+      const icon = active ? '♥' : '♡';
+
+      heart.dataset.wishlist = id;
+      // Avoid replacing an unchanged text node: the grid observer watches childList,
+      // so unconditional textContent writes can repeatedly retrigger it in Safari.
+      if (heart.textContent !== icon) heart.textContent = icon;
+      if (heart.getAttribute('aria-pressed') !== String(active)) {
+        heart.setAttribute('aria-pressed', String(active));
+      }
+      if (heart.getAttribute('aria-label') !== label) heart.setAttribute('aria-label', label);
     });
   }
 
