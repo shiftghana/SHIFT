@@ -1,8 +1,8 @@
-/* Delivery details: one full-width field per row, labels directly above inputs. */
+/* Delivery details: full-width fields, including region. */
 .cart-drawer #deliveryForm.delivery-form{
   display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;
-  grid-template-areas:"title" "name-label" "name" "phone-label" "phone" "address-label" "address" "notes-label" "notes"!important;
+  grid-template-areas:"title" "name-label" "name" "phone-label" "phone" "region-label" "region" "address-label" "address" "notes-label" "notes"!important;
   grid-template-rows:none!important;
   align-items:start!important;
   gap:7px!important;
@@ -22,11 +22,14 @@
 .cart-drawer #deliveryForm #deliveryName{grid-area:name!important}
 .cart-drawer #deliveryForm label[for="deliveryPhone"]{grid-area:phone-label!important}
 .cart-drawer #deliveryForm #deliveryPhone{grid-area:phone!important}
+.cart-drawer #deliveryForm label[for="deliveryRegion"]{grid-area:region-label!important}
+.cart-drawer #deliveryForm #deliveryRegion{grid-area:region!important}
 .cart-drawer #deliveryForm label[for="deliveryAddress"]{grid-area:address-label!important}
 .cart-drawer #deliveryForm #deliveryAddress{grid-area:address!important}
 .cart-drawer #deliveryForm label[for="deliveryNotes"]{grid-area:notes-label!important}
 .cart-drawer #deliveryForm #deliveryNotes{grid-area:notes!important}
 .cart-drawer #deliveryForm input,
+.cart-drawer #deliveryForm select,
 .cart-drawer #deliveryForm textarea{
   display:block!important;
   grid-column:1!important;
@@ -41,18 +44,13 @@
   color:#20202a!important;
   font:500 13px/1.45 'DM Sans',Arial,sans-serif!important;
   outline:none!important;
-  backdrop-filter:blur(12px)!important;
-  -webkit-backdrop-filter:blur(12px)!important;
 }
 .cart-drawer #deliveryForm input{height:44px!important;padding:0 12px!important}
+.cart-drawer #deliveryForm select{height:44px!important;padding:0 12px!important}
 .cart-drawer #deliveryForm textarea{min-height:74px!important;padding:10px 12px!important;resize:vertical!important}
 .cart-drawer #deliveryForm #deliveryNotes{min-height:62px!important}
 .cart-drawer #deliveryForm input::placeholder,
 .cart-drawer #deliveryForm textarea::placeholder{color:#858995!important;opacity:1}
 .cart-drawer #deliveryForm input:focus,
-.cart-drawer #deliveryForm textarea:focus{border-color:rgba(78,93,132,.62)!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 3px rgba(78,93,132,.14),inset 0 1px 3px rgba(30,38,64,.04)!important}
-@media(max-width:520px){
-  .cart-drawer #deliveryForm.delivery-form{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"title" "name-label" "name" "phone-label" "phone" "address-label" "address" "notes-label" "notes"!important;margin:2px 14px 14px!important;padding:15px!important}
-  .cart-drawer #deliveryForm input{height:46px!important}
-}
-@media(prefers-reduced-motion:reduce){.cart-drawer #deliveryForm input,.cart-drawer #deliveryForm textarea{transition:none!important}}
+.cart-drawer #deliveryForm select:focus,
+.cart-drawer #deliveryForm textarea:focus{border-color:rgba(78,93,132,.62)!important;background:rgba(255,255,255,.94)!important;box-shadow:0 0 0 3px rgba(78,93,132,.14),inset 0 1px 3px rgba(30,38,64,.06)!important}
