@@ -115,9 +115,9 @@
 
     const header = $('.drawer-head', drawer);
     const total = $('.cart-total', drawer);
-    const footer = orderButton.closest('.cart-foot, .cart-footer');
+    const orderFooter = orderButton.closest('.cart-foot, .cart-footer');
     const continueButton = $('#continueShopping', drawer);
-    const note = footer?.querySelector('p');
+    const note = orderFooter?.querySelector('p');
     if (header && total) {
       const closeButton = $('#closeCart', header);
       if (closeButton) header.insertBefore(total, closeButton);
@@ -222,8 +222,6 @@
         '', 'ORDER ITEMS', ...lines
       ].join('\n');
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-      // Open directly from the user's click so the browser does not block the WhatsApp tab.
       const whatsappWindow = window.open(url, '_blank');
       if (!whatsappWindow) {
         notify('WhatsApp could not be opened. Please allow pop-ups and try again.');
@@ -231,8 +229,7 @@
       }
       whatsappWindow.opener = null;
       reviewDialog.close();
-      // Do not claim an order succeeded or clear the bag: sending the WhatsApp message
-      // happens outside this site and cannot be verified here.
+      // Do not claim success or clear the bag: message sending is external and cannot be verified.
     }
 
     orderButton.addEventListener('click', openReview);
@@ -245,10 +242,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupCheckout, { once: true });
   else setupCheckout();
 
-  ['admin.js', 'site-image-admin.js'].forEach(src => {
+  // Load admin core before its dependent catalog and fit-photo editors. Keeping these
+  // scripts ordered ensures the editor exists before extension controls are installed.
+  function loadAdminScripts(sources) {
+    const [src, ...remaining] = sources;
+    if (!src) return;
     const script = document.createElement('script');
     script.src = src;
-    script.defer = true;
+    script.async = false;
+    script.onload = () => loadAdminScripts(remaining);
+    script.onerror = () => {
+      console.error(`Could not load admin module: ${src}`);
+      loadAdminScripts(remaining);
+    };
     document.head.appendChild(script);
-  });
+  }
+  loadAdminScripts(['admin.js', 'catalog-loader.js', 'fit-image-admin.js', 'site-image-admin.js']);
 })();
