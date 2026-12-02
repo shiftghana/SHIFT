@@ -1,3 +1,6 @@
+/* Load the responsive layout repair, which was present in the repository but not linked by the page. */
+@import url('layout-fix.css');
+
 /* Main catalogue typography and button-triggered bag drawer. */
 .product-card .product-name{font-family:'Manrope',Arial,sans-serif;font-weight:650;letter-spacing:-.025em;line-height:1.38;color:#20202a}
 .product-card .card-bottom strong{font-family:'Manrope',Arial,sans-serif;font-size:12px;font-weight:750;letter-spacing:-.02em;color:#1e2640}
@@ -11,12 +14,12 @@
 /* Popup purchase controls: sizes, quantity, then Add to Bag. */
 .product-dialog .modal-info{display:flex;flex-direction:column}
 .product-dialog .modal-buy{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:18px;width:100%}
-.product-dialog .size-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%;order:1}
-.product-dialog .size-options .size{width:100%;height:42px;min-width:0;padding:0 4px;display:grid;place-items:center;border:1px solid rgba(30,38,64,.14);border-radius:13px;background:rgba(255,255,255,.52);color:#1e2640;font:700 10px/1 'DM Sans',Arial,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.86),0 3px 10px rgba(30,38,64,.06);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+.product-dialog .size-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}
+.product-dialog .size-options .size{width:100%;height:42px;min-width:0;padding:0 4px;display:grid;place-items:center;border:1px solid rgba(30,38,64,.14);border-radius:13px;background:rgba(255,255,255,.52);color:#20202a;font:700 11px/1 'DM Sans',Arial,sans-serif;cursor:pointer}
 .product-dialog .size-options .size.selected{background:rgba(30,38,64,.92);color:#fff;border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 5px 14px rgba(30,38,64,.18)}
 .product-dialog .modal-buy label{display:grid;grid-template-columns:1fr;gap:7px;width:100%;order:2;font-size:0;letter-spacing:0;color:#44434a}
 .product-dialog .modal-buy label::before{content:'QUANTITY';display:block;font:700 9px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.11em;color:#44434a}
-.product-dialog .modal-buy input{width:100%;height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.82);border-radius:14px;background:rgba(255,255,255,.52);color:#171717;font:500 14px/1 'DM Sans',Arial,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 4px 14px rgba(30,38,64,.07);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+.product-dialog .modal-buy input{width:100%;height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.82);border-radius:14px;background:rgba(255,255,255,.52);color:#171717;font:500 14px/1 'DM Sans',Arial,sans-serif}
 .product-dialog .modal-buy input:focus{outline:2px solid rgba(30,38,64,.42);outline-offset:2px}
 .product-dialog .modal-buy>.button{order:3;width:100%;min-height:48px;margin:0;border-radius:999px;align-self:stretch}
 
