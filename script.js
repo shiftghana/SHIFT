@@ -50,9 +50,8 @@
     'photo-1542272604-787c3835535d','photo-1541099649105-f69ad21f3246','photo-1542272604-787c3835535d','photo-1541099649105-f69ad21f3246','photo-1542272604-787c3835535d','photo-1541099649105-f69ad21f3246','photo-1515886657613-9f3515b0c78f','photo-1515886657613-9f3515b0c78f','photo-1542272604-787c3835535d','photo-1541099649105-f69ad21f3246','photo-1552902865-b72c031ac5ea','photo-1552902865-b72c031ac5ea','photo-1552902865-b72c031ac5ea','photo-1552902865-b72c031ac5ea','photo-1542272604-787c3835535d','photo-1541099649105-f69ad21f3246','photo-1515886657613-9f3515b0c78f','photo-1515886657613-9f3515b0c78f','photo-1579952363873-27f3bade9f55','photo-1579952363873-27f3bade9f55'
   ];
   const image = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=84`;
+  const make = ([name, color, price, description], category, index) => ({ id: `shift-${String(index + 1).padStart(2, '0')}`, name, color, price, description, category, image: image(photoIds[index]) });
   const products = [...tops.map((data, i) => make(data, 'tops', i)), ...bottoms.map((data, i) => make(data, 'bottoms', i + 20))];
-  function make([name, color, price, description], category, index) { return { id: `shift-${String(index + 1).padStart(2, '0')}`, name, color, price, description, category, image: image(photoIds[index]) }; }
-
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const money = (amount) => `GH₵${Number(amount).toFixed(2)}`;
@@ -76,35 +75,37 @@
     if (sort === 'low') list = [...list].sort((a,b) => a.price - b.price);
     if (sort === 'high') list = [...list].sort((a,b) => b.price - a.price);
     if (sort === 'az') list = [...list].sort((a,b) => a.name.localeCompare(b.name));
-    grid.innerHTML = list.map((p) => `<article class="product-card"><button class="product-photo" type="button" data-open="${p.id}" aria-label="View ${escapeHtml(p.name)}"><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy"><span>${escapeHtml(p.category)}</span></button><div class="card-meta"><h3 class="product-name">${escapeHtml(p.name)}</h3><strong>${money(p.price)}</strong></div><p class="card-meta">${escapeHtml(p.color)}</p></article>`).join('');
+    grid.innerHTML = list.map((p) => `<article class="product-card"><button class="product-photo" type="button" data-open="${p.id}" aria-label="View ${escapeHtml(p.name)} and select a size"><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy"><span>${escapeHtml(p.category)}</span></button><div class="card-meta"><h3 class="product-name">${escapeHtml(p.name)}</h3><strong>${money(p.price)}</strong></div><p class="card-meta">${escapeHtml(p.color)}</p></article>`).join('');
     const status = $('#resultsStatus'); if (status) status.textContent = `Showing ${list.length} of ${products.length} pieces`;
     const empty = $('#emptyState'); if (empty) empty.hidden = list.length !== 0;
   }
   function renderCart() {
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    const countNode = $('#cartCount'); if (countNode) countNode.textContent = String(count);
-    const drawerCount = $('#drawerCount'); if (drawerCount) drawerCount.textContent = `(${count})`;
+    if ($('#cartCount')) $('#cartCount').textContent = String(count);
+    if ($('#drawerCount')) $('#drawerCount').textContent = `(${count})`;
     const host = $('#cartLines');
-    if (host) host.innerHTML = cart.map((item, index) => {
-      const p = products.find((product) => product.id === item.id); if (!p) return '';
-      return `<article class="cart-line"><img src="${p.image}" alt=""><div class="line-copy"><b>${escapeHtml(p.name)}</b><span class="line-meta">${escapeHtml(item.color || p.color)} · Size ${escapeHtml(item.size || 'M')}</span><strong>${money(p.price)}</strong><div class="quantity"><button type="button" data-qty="-1" data-index="${index}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Increase quantity">+</button></div><button class="remove-line" type="button" data-remove="${index}">Remove</button></div></article>`;
-    }).join('');
+    if (host) host.innerHTML = cart.map((item, index) => { const p = products.find((product) => product.id === item.id); if (!p) return ''; return `<article class="cart-line"><img src="${p.image}" alt=""><div class="line-copy"><b>${escapeHtml(p.name)}</b><span class="line-meta">${escapeHtml(item.color || p.color)} · Size ${escapeHtml(item.size || 'M')}</span><strong>${money(p.price)}</strong><div class="quantity"><button type="button" data-qty="-1" data-index="${index}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Increase quantity">+</button></div><button class="remove-line" type="button" data-remove="${index}">Remove</button></div></article>`; }).join('');
     const total = cart.reduce((sum, item) => sum + (products.find((p) => p.id === item.id)?.price || 0) * item.qty, 0);
-    const totalNode = $('#cartTotal'); if (totalNode) totalNode.textContent = money(total);
-    const form = $('#deliveryForm'); if (form) form.hidden = cart.length === 0;
-    const foot = $('.cart-foot'); if (foot) foot.hidden = cart.length === 0;
+    if ($('#cartTotal')) $('#cartTotal').textContent = money(total);
+    if ($('#deliveryForm')) $('#deliveryForm').hidden = cart.length === 0;
+    if ($('.cart-foot')) $('.cart-foot').hidden = cart.length === 0;
   }
   function openCart() { renderCart(); $('#cartDrawer')?.classList.add('open'); $('#cartDrawer')?.setAttribute('aria-hidden', 'false'); $('#scrim')?.classList.add('show'); document.body.classList.add('locked'); }
   function closeCart() { $('#cartDrawer')?.classList.remove('open'); $('#cartDrawer')?.setAttribute('aria-hidden', 'true'); $('#scrim')?.classList.remove('show'); document.body.classList.remove('locked'); }
   function openProduct(product) {
     activeProduct = product; selectedSize = '';
     const img = $('#modalImage'); if (img) { img.src = product.image; img.alt = product.name; }
-    const name = $('#modalName'); if (name) name.textContent = product.name;
-    const price = $('#modalPrice'); if (price) price.textContent = money(product.price);
-    const category = $('#modalCategory'); if (category) category.textContent = `${product.category.toUpperCase()} / SHIFT.GH`;
-    const description = $('#modalDescription'); if (description) description.textContent = product.description;
-    const sizes = $('#modalSizes'); if (sizes) sizes.innerHTML = ['XS','S','M','L','XL','XXL'].map((size) => `<button type="button" class="size" data-size="${size}" aria-pressed="false">${size}</button>`).join('');
-    const dialog = $('#productDialog'); if (dialog && !dialog.open) dialog.showModal();
+    if ($('#modalName')) $('#modalName').textContent = product.name;
+    if ($('#modalPrice')) $('#modalPrice').textContent = money(product.price);
+    if ($('#modalCategory')) $('#modalCategory').textContent = `${product.category.toUpperCase()} / SHIFT.GH`;
+    if ($('#modalDescription')) $('#modalDescription').textContent = product.description;
+    if ($('#modalQty')) $('#modalQty').value = '1';
+    const sizes = $('#modalSizes');
+    if (sizes) sizes.innerHTML = ['XS','S','M','L','XL','XXL'].map((size) => `<button type="button" class="size" data-size="${size}" aria-pressed="false">${size}</button>`).join('');
+    const dialog = $('#productDialog');
+    if (!dialog) { toast('Product options are temporarily unavailable.'); return; }
+    try { if (!dialog.open) dialog.showModal(); }
+    catch { dialog.setAttribute('open', ''); }
   }
   function addToBag() {
     if (!activeProduct) return;
@@ -115,14 +116,9 @@
     saveCart(); renderCart(); $('#productDialog')?.close(); openCart();
   }
   function setupFit() {
-    const models = [
-      { name: 'SLIM BUILD', desc: 'A clean, closer silhouette with room to move.', photo: 'photo-1515886657613-9f3515b0c78f' },
-      { name: 'REGULAR BUILD', desc: 'An easy everyday fit with a little extra room.', photo: 'photo-1529139574466-a303027c1d8b' },
-      { name: 'PLUS BUILD', desc: 'A relaxed, generous shape designed for comfort.', photo: 'photo-1539109136881-3be0616acf4b' }
-    ];
-    const show = (index) => { fitIndex = (index + models.length) % models.length; const model = models[fitIndex]; const imageNode = $('#fitImage'); if (imageNode) { imageNode.src = image(model.photo, 1100); imageNode.alt = `${model.name.toLowerCase()} fit inspiration`; } if ($('#fitName')) $('#fitName').textContent = model.name; if ($('#fitDesc')) $('#fitDesc').textContent = model.desc; $$('[data-fit]').forEach((button, i) => button.classList.toggle('active', i === fitIndex)); };
-    $('#fitPrev')?.addEventListener('click', () => show(fitIndex - 1)); $('#fitNext')?.addEventListener('click', () => show(fitIndex + 1));
-    $$('[data-fit]').forEach((button) => button.addEventListener('click', () => show(Number(button.dataset.fit))));
+    const models = [{ name: 'SLIM BUILD', desc: 'A clean, closer silhouette with room to move.', photo: 'photo-1515886657613-9f3515b0c78f' }, { name: 'REGULAR BUILD', desc: 'An easy everyday fit with a little extra room.', photo: 'photo-1529139574466-a303027c1d8b' }, { name: 'PLUS BUILD', desc: 'A relaxed, generous shape designed for comfort.', photo: 'photo-1539109136881-3be0616acf3b' }];
+    const show = (index) => { fitIndex = (index + models.length) % models.length; const model = models[fitIndex]; if ($('#fitImage')) { $('#fitImage').src = image(model.photo, 1100); $('#fitImage').alt = `${model.name.toLowerCase()} fit inspiration`; } if ($('#fitName')) $('#fitName').textContent = model.name; if ($('#fitDesc')) $('#fitDesc').textContent = model.desc; $$('[data-fit]').forEach((button, i) => button.classList.toggle('active', i === fitIndex)); };
+    $('#fitPrev')?.addEventListener('click', () => show(fitIndex - 1)); $('#fitNext')?.addEventListener('click', () => show(fitIndex + 1)); $$('[data-fit]').forEach((button) => button.addEventListener('click', () => show(Number(button.dataset.fit))));
   }
   function sendOrder() {
     if (!cart.length) { toast('Your bag is empty. Add a piece first.'); return; }
@@ -131,16 +127,14 @@
     const rows = cart.map((item, i) => { const p = products.find((product) => product.id === item.id); return `${i + 1}. ${p?.name || 'SHIFT item'} — ${item.color}, size ${item.size} × ${item.qty} (${money((p?.price || 0) * item.qty)})`; });
     const note = String(data.get('notes') || '').trim();
     const message = ['Hello SHIFT.GH, I would like to place an order.', '', 'CUSTOMER DETAILS', `Name: ${data.get('name')}`, `Phone: ${data.get('phone')}`, `Region: ${data.get('region')}`, `Location: ${data.get('address')}`, ...(note ? [`Notes: ${note}`] : []), '', 'ORDER ITEMS', ...rows, '', `Subtotal: ${money(cart.reduce((sum, item) => sum + (products.find((p) => p.id === item.id)?.price || 0) * item.qty, 0))}`].join('\n');
-    const popup = window.open(`https://wa.me/233538623281?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    if (!popup) toast('Allow pop-ups to continue to WhatsApp.');
+    const url = `https://wa.me/233538623281?text=${encodeURIComponent(message)}`;
+    const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.click();
   }
-
   function setup() {
-    const colors = $('#colorFilter');
-    if (colors) colors.innerHTML = '<option value="all">All colours</option>' + [...new Set(products.map((p) => p.color))].sort().map((color) => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
-    $('#year') && ($('#year').textContent = String(new Date().getFullYear()));
-    $('#menuToggle')?.addEventListener('click', () => { const nav = $('#nav'); if (!nav) return; const open = nav.classList.toggle('nav-open'); $('#menuToggle')?.setAttribute('aria-expanded', String(open)); });
-    $('#nav')?.addEventListener('click', (event) => { const link = event.target.closest('a'); if (!link) return; const filter = link.dataset.category; if (filter && $('#categoryFilter')) { $('#categoryFilter').value = filter; renderProducts(); } $('#nav')?.classList.remove('nav-open'); $('#menuToggle')?.setAttribute('aria-expanded', 'false'); });
+    const colors = $('#colorFilter'); if (colors) colors.innerHTML = '<option value="all">All colours</option>' + [...new Set(products.map((p) => p.color))].sort().map((color) => `<option value="${escapeHtml(color)}">${escapeHtml(color)}</option>`).join('');
+    if ($('#year')) $('#year').textContent = String(new Date().getFullYear());
+    $('#menuToggle')?.addEventListener('click', () => { const nav = $('#nav'); if (!nav) return; const open = nav.classList.toggle('nav-open'); $('#menuToggle').setAttribute('aria-expanded', String(open)); });
+    $('#nav')?.addEventListener('click', (event) => { const link = event.target.closest('a'); if (!link) return; const filter = link.dataset.category; if (filter && $('#categoryFilter')) { $('#categoryFilter').value = filter; renderProducts(); } $('#nav').classList.remove('nav-open'); $('#menuToggle')?.setAttribute('aria-expanded', 'false'); });
     $$('[data-category]').forEach((link) => link.addEventListener('click', () => { const value = link.dataset.category; if (value && $('#categoryFilter')) { $('#categoryFilter').value = value; renderProducts(); } }));
     ['searchInput','categoryFilter','colorFilter','sortSelect'].forEach((id) => { const node = $('#' + id); node?.addEventListener(id === 'searchInput' ? 'input' : 'change', renderProducts); });
     $('#clearFilters')?.addEventListener('click', () => { if ($('#searchInput')) $('#searchInput').value = ''; if ($('#categoryFilter')) $('#categoryFilter').value = 'all'; if ($('#colorFilter')) $('#colorFilter').value = 'all'; if ($('#sortSelect')) $('#sortSelect').value = 'featured'; renderProducts(); });
