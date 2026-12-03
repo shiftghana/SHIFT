@@ -4,8 +4,7 @@
   const CART_KEY = 'shift-gh-cart-v2';
   const $ = (selector, root = document) => root.querySelector(selector);
 
-  // Add the selected garment to local storage but leave the product popup open
-  // state independent from the bag drawer. Opening the bag remains an explicit action.
+  // Keep the shopping bag closed when adding an item from the product dialog.
   document.addEventListener('click', (event) => {
     const addButton = event.target.closest('#modalAdd');
     if (!addButton) return;
@@ -15,8 +14,7 @@
 
     const name = ($('#modalName')?.textContent || '').trim();
     const productButton = [...document.querySelectorAll('#productGrid [data-open]')].find((button) => {
-      const cardName = button.closest('.product-card')?.querySelector('.product-name')?.textContent.trim();
-      return cardName === name;
+      return button.closest('.product-card')?.querySelector('.product-name')?.textContent.trim() === name;
     });
     const id = productButton?.dataset.open;
     const size = $('#modalSizes [data-size].selected')?.dataset.size;
@@ -48,4 +46,29 @@
     const toast = $('#toast');
     if (toast) { toast.textContent = 'Added to your bag.'; toast.classList.add('show'); window.setTimeout(() => toast.classList.remove('show'), 2200); }
   }, true);
+
+  // Bag contents, address form and checkout remain reachable by scrolling the drawer.
+  const style = document.createElement('style');
+  style.textContent = `
+    #productGrid .product-photo > span { display:none !important; }
+    #cartDrawer {
+      display:flex !important; flex-direction:column !important;
+      height:100vh !important; height:100dvh !important; max-height:100vh !important; max-height:100dvh !important;
+      overflow-y:auto !important; overflow-x:hidden !important;
+      overscroll-behavior-y:contain !important; -webkit-overflow-scrolling:touch !important;
+      touch-action:pan-y !important; scrollbar-gutter:stable;
+    }
+    #cartDrawer .drawer-head { position:sticky !important; top:0 !important; z-index:2 !important; flex:0 0 auto !important; background:rgba(250,249,246,.97) !important; }
+    #cartDrawer .cart-items { flex:0 0 auto !important; min-height:auto !important; height:auto !important; overflow:visible !important; touch-action:pan-y !important; }
+    #cartDrawer #deliveryForm { flex:0 0 auto !important; }
+    #cartDrawer .cart-foot { position:sticky !important; bottom:0 !important; z-index:2 !important; flex:0 0 auto !important; background:rgba(250,249,246,.97) !important; }
+  `;
+  document.head.appendChild(style);
+
+  function setOrderLabel() {
+    const orderButton = $('#orderEnquiry');
+    if (orderButton) orderButton.textContent = 'Order';
+  }
+  setOrderLabel();
+  document.addEventListener('DOMContentLoaded', setOrderLabel, { once: true });
 })();
