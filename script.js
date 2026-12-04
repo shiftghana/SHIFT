@@ -73,20 +73,20 @@
     'photo-1553062407-98eeb64c6a62',
     'photo-1518329140289-6d1c5b4c7f7b',
     'photo-1598554747436-c9293d6a588f',
-    'photo-1552902865-b72c031ac5ea',
+    'photo-1525507119028-ed4c629a60a3',
     'photo-1473966968600-fa801b869a1a',
     'photo-1504280390367-361c6d9f38f4',
-    'photo-1515886657613-9f3515b0c78f',
+    'photo-1539109136881-3be0616acf3b',
     'photo-1548883354-7622d03aca27',
-    'photo-1551028719-00167b16eac5',
-    'photo-1542272604-787c3835535d',
+    'photo-1523398002811-999ca8dec234',
+    'photo-1490481651871-ab68de25d43d',
     'photo-1591195853828-11db59a44f6b',
     'photo-1517438476312-10d79c077509',
-    'photo-1578681994506-b8f463449011',
-    'photo-1551488831-00ddcb6c6bd3',
-    'photo-1552902865-b72c031ac5ea',
-    'photo-1598033129183-c4f50c736f10'
-  ];
+    'photo-1512436991641-6745cdb1723f',
+    'photo-1483985988355-763728e1935b',
+    'photo-1529139574466-a303027c1d8b',
+    'photo-1503342217505-b0a15ec3261c'
+  ]
   const image = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=84`;
   const make = ([name, color, price, description], category, index) => ({ id: `shift-${String(index + 1).padStart(2, '0')}`, name, color, price, description, category, image: image(photoIds[index]) });
   const products = [...tops.map((data, i) => make(data, 'tops', i)), ...bottoms.map((data, i) => make(data, 'bottoms', i + 20))];
