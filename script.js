@@ -87,6 +87,31 @@
     "https://static.wixstatic.com/media/1bf01a_0dfb06035d134445834b928ef9dd2c50~mv2.png/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01/1bf01a_0dfb06035d134445834b928ef9dd2c50~mv2.png",
     "https://www.blesstreetwear.com/uploads/a-clean-outfit-flat-lay-featuring-a-white-heavywei.jpg"
   ];
+  const products = [
+    ...tops.map((item, index) => ({
+      id: `top-${index + 1}`,
+      name: item[0],
+      color: item[1],
+      price: item[2],
+      description: item[3],
+      category: 'tops',
+      image: photoUrls[index % 20]
+    })),
+    ...bottoms.map((item, index) => ({
+      id: `bottom-${index + 1}`,
+      name: item[0],
+      color: item[1],
+      price: item[2],
+      description: item[3],
+      category: 'bottoms',
+      image: photoUrls[20 + (index % 20)]
+    }))
+  ];
+
+  function image(photoId, width = 1000) {
+    return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`;
+  }
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const money = (amount) => `GH₵${Number(amount).toFixed(2)}`;
