@@ -1,0 +1,43 @@
+/* SHIFT.GH monochrome premium refresh */
+:root{--navy:#111;--cream:#f5f5f2;--ink:#111;--paper:#fff;--surface:#fff;--soft:#f3f3f1;--line:#dededb;--muted:#707070;--display:'Manrope',Arial,sans-serif;--gothic:'Manrope',Arial,sans-serif}
+body{background:#fff;color:#111}
+.announcement{background:#080808;color:#fff}
+.header{background:rgba(255,255,255,.97);border-color:#e5e5e5}
+.wordmark{font:800 29px/1 'Manrope',Arial,sans-serif;letter-spacing:-.075em;color:#111;background:none;-webkit-text-fill-color:#111}
+.wordmark span,.footer-mark span{color:#777;-webkit-text-fill-color:#777}
+.header nav a{color:#111}
+.bag-button span{background:#111;color:#fff}
+.hero{background:#111}
+.hero-image{filter:grayscale(1);background-position:center 42%}
+.hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.48) 48%,rgba(0,0,0,.08) 100%),linear-gradient(0deg,rgba(0,0,0,.25),transparent 45%)}
+.hero .eyebrow{color:#eee}
+.hero h1 em{color:#ddd}
+.button-cream{background:#fff;color:#111}
+.button-outline{border-color:#fff;color:#fff}
+.ticker{background:#111;color:#fff}
+.collections,.reviews,.about{background:#fff}
+.collection-tile{filter:grayscale(1)}
+.collection-tile:before{background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.08) 80%)}
+.section-top h2 i,.fit-copy h2 i,.about h2 i,.reviews h2 i{color:#777}
+.eyebrow{color:#666}
+.shop{background:#f2f2f0}
+.tools select,.search,#reviewForm input,#reviewForm select,#reviewText{border-color:#d8d8d5;background:#fff;color:#111}
+.results-status{color:#666;border-color:#d5d5d2}
+.product-photo{background:#e8e8e6}
+.product-photo img{object-fit:cover}
+.product-name{color:#111}
+.add-quick{border-color:#777;color:#111}
+.fit-section{background:#111;color:#fff}
+.fit-copy .eyebrow{color:#bbb}
+.fit-tabs button.active{border-color:#fff;background:#fff;color:#111}
+.fit-tabs button{border-color:#777;color:#fff}
+.fit-photo{background:#222}
+.about{border-color:#e5e5e5}
+.footer{background:#080808;color:#fff}
+.footer-main>div p,.footer-main>div:not(:first-child),.footer-bottom{color:#ccc}
+.footer-main>div b{color:#fff}
+.cart-drawer,.product-dialog{background:#fff;color:#111}
+.button-dark,.cart-foot>.button,.cart-foot>.button{background:#111;color:#fff}
+.toast{background:#111;border-color:#aaa}
+.product-photo span{background:rgba(255,255,255,.96);color:#111}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
