@@ -41,3 +41,23 @@ body{background:var(--paper);color:var(--ink)}
 .toast{background:var(--navy);border-color:#747b8c}
 .product-photo span{background:rgba(251,250,248,.95);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* Editorial image refresh — December 2026 */
+.hero-image{
+  background-image:url('https://cdn.myportfolio.com/709cc107-720e-4559-86c3-c6c7fcf61358/35d3efd2-9fba-4e8f-8ff5-63e26597170e_rw_1920.jpg?h=280eb9e3e6a93c47f69f3a2d679f39f9');
+  background-position:center 38%;
+  background-size:cover;
+}
+.tile-tops{
+  background-image:url('https://www.blesstreetwear.com/uploads/flat-lay-showcasing-streetwear-styling-tips-focus.jpg');
+  background-position:center 48%;
+}
+.tile-bottoms{
+  background-image:url('https://uncrate.com/assets_c/2023/01/garb-worn-thumb-960xauto-156679.jpg');
+  background-position:center 50%;
+}
+@media(max-width:720px){
+  .hero-image{background-position:58% center}
+  .tile-tops,.tile-bottoms{background-position:center}
+}
